@@ -168,19 +168,34 @@ function list_() {
   const forms = SpreadsheetApp.getActiveSpreadsheet().getSheets()
     .filter(function (sh) { return FORM_ID_RE.test(sh.getName()); })
     .map(function (sh) {
-      const n = Math.max(0, sh.getLastRow() - 1);
+      const rows = responseRows_(sh);
       let last = '';
-      if (n > 0) {
-        const header = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0];
-        const col = header.indexOf('_fecha');
+      if (rows.data.length) {
+        const col = rows.header.indexOf('_fecha');
         if (col >= 0) {
-          const v = sh.getRange(sh.getLastRow(), col + 1).getValue();
+          const v = rows.data[rows.data.length - 1][col];
           last = v instanceof Date ? v.toISOString() : String(v);
         }
       }
-      return { id: sh.getName(), responses: n, last: last };
+      return { id: sh.getName(), responses: rows.data.length, last: last };
     });
   return { forms: forms };
+}
+
+/**
+ * Cabecera + filas que son respuestas reales (con _id).
+ * Ignora filas vacías o con restos (espacios, formato, fórmulas) que
+ * Google Sheets cuenta en getLastRow().
+ */
+function responseRows_(sh) {
+  const values = sh.getDataRange().getValues();
+  const header = (values[0] || []).map(String);
+  const idCol = header.indexOf('_id');
+  const data = values.slice(1).filter(function (r) {
+    if (idCol >= 0) return String(r[idCol]).trim() !== '';
+    return r.some(function (v) { return String(v).trim() !== ''; });
+  });
+  return { header: header, data: data };
 }
 
 function exportCsv_(formId, sep) {
@@ -189,7 +204,8 @@ function exportCsv_(formId, sep) {
   sep = sep === ';' ? ';' : ',';
   const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(formId);
   if (!sh) throw new Error('No hay respuestas para ese formulario');
-  const data = sh.getDataRange().getValues();
+  const rows = responseRows_(sh);
+  const data = [rows.header].concat(rows.data);
   const csv = data.map(function (r) {
     return r.map(function (v) { return csvField_(v, sep); }).join(sep);
   }).join('\r\n');
