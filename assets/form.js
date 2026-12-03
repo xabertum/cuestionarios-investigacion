@@ -76,6 +76,7 @@
 
   function renderSection(s, idx) {
     const sec = el("section", { class: "card section" }, [
+      el("p", { class: "eyebrow", text: `Parte ${idx + 1} de ${form.sections.length}` }),
       el("h2", { text: s.title }),
       ...paragraphs(s.instructions)
     ]);
@@ -96,11 +97,12 @@
     const type = it.type || (s.scale ? "scale" : "text");
     if (it.required !== false) required.push(it.id);
     const wrap = el("div", { class: "item", id: "item-" + it.id, "data-id": it.id });
-    const num = s.scale ? (j + 1) + ". " : "";
+    const qLabel = (text) => [el("span", { class: "qnum", "aria-hidden": "true", text: String(j + 1) }),
+      el("span", { class: "qtext" }, [el("span", { class: "sr-only", text: (j + 1) + ". " }), text])];
 
     if (type === "scale") {
       const sc = Object.assign({}, s.scale, it.scale || {});
-      const fs = el("fieldset", { class: "scale" }, [el("legend", { text: num + it.label })]);
+      const fs = el("fieldset", { class: "scale" }, [el("legend", { class: "q" }, qLabel(it.label))]);
       const row = el("div", { class: "scale-row" });
       for (let v = sc.min; v <= sc.max; v++) {
         const inputId = it.id + "_" + v;
@@ -113,10 +115,11 @@
       if (lo || hi) fs.append(el("div", { class: "anchors" }, [el("span", { text: lo || "" }), el("span", { text: hi || "" })]));
       wrap.append(fs);
     } else if (type === "choice") {
-      const fs = el("fieldset", { class: "choice" }, [el("legend", { text: it.label })]);
+      const fs = el("fieldset", { class: "choice" }, [el("legend", { class: "q" }, qLabel(it.label))]);
+      const opts = el("div", { class: "choice-opts" }); fs.append(opts);
       it.options.forEach((o, k) => {
         const inputId = it.id + "_" + k;
-        fs.append(el("label", { for: inputId, class: "choice-opt" }, [
+        opts.append(el("label", { for: inputId, class: "choice-opt" }, [
           el("input", { type: "radio", name: it.id, id: inputId, value: o, checked: answers[it.id] === o, onchange: () => setAnswer(it.id, o) }),
           el("span", { text: o })
         ]));
@@ -129,14 +132,14 @@
           const v = e.target.value === "" ? undefined : Number(e.target.value);
           setAnswer(it.id, v);
         } });
-      wrap.append(el("label", { for: inputId, class: "q", text: it.label }),
+      wrap.append(el("label", { for: inputId, class: "q" }, qLabel(it.label)),
         el("div", { class: "num-row" }, [input, it.suffix ? el("span", { class: "muted", text: it.suffix }) : null]));
     } else {
       const inputId = "in_" + it.id;
       const input = el(type === "textarea" ? "textarea" : "input", { id: inputId, maxlength: 1000,
         oninput: e => setAnswer(it.id, e.target.value.trim() || undefined) });
       input.value = answers[it.id] ?? "";
-      wrap.append(el("label", { for: inputId, class: "q", text: it.label }), input);
+      wrap.append(el("label", { for: inputId, class: "q" }, qLabel(it.label)), input);
     }
     wrap.append(el("p", { class: "err", "aria-live": "polite" }));
     wrap._def = it;

@@ -70,7 +70,19 @@ select { margin: 4px 0 16px; max-width: 100%; }
 .item.invalid { background: var(--error-soft); margin: 0 -24px; padding: 16px 24px; border-radius: 6px; }
 .item .err { color: var(--error); font-size: .9rem; margin: 6px 0 0; min-height: 0; }
 .item .err:empty { display: none; }
-.q { font-weight: 600; margin-bottom: 8px; }
+.q { display: flex; align-items: flex-start; gap: 12px; font-weight: 600; margin-bottom: 12px; width: 100%; }
+.qnum {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  min-width: 28px; height: 28px; padding: 0 6px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent); font-size: .85rem; font-weight: 700;
+  font-variant-numeric: tabular-nums; margin-top: 1px;
+}
+.qtext { flex: 1; padding-top: 2px; }
+.item.invalid .qnum { background: var(--error); color: #fff; }
+.eyebrow { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 4px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.section h2 { padding-bottom: 12px; border-bottom: 2px solid var(--accent-soft); margin-bottom: 14px; }
+.scale-row, .num-row, .choice-opts, .anchors, .item > input, .item > textarea { margin-left: 40px; }
 .num-row { display: flex; align-items: center; gap: 10px; }
 .num-row input { width: 120px; }
 
@@ -86,8 +98,7 @@ select { margin: 4px 0 16px; max-width: 100%; }
 .anchors { display: flex; justify-content: space-between; gap: 12px; font-size: .8rem; color: var(--muted); margin-top: 6px; }
 .anchors span:last-child { text-align: right; }
 
-.choice { display: flex; gap: 8px; flex-wrap: wrap; }
-.choice legend { width: 100%; }
+.choice-opts { display: flex; gap: 8px; flex-wrap: wrap; }
 .choice-opt { position: relative; cursor: pointer; }
 .choice-opt span { display: inline-block; padding: 10px 20px; border: 1px solid var(--line); border-radius: 8px; font-weight: 600; }
 .choice-opt input:checked + span { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
@@ -115,4 +126,6 @@ footer { text-align: center; font-size: .8rem; color: var(--muted); margin-top: 
   .item.invalid { margin: 0 -14px; padding: 16px 14px; }
   .scale-row { gap: 4px; }
   .scale-opt span { height: 42px; }
+  .scale-row, .num-row, .choice-opts, .anchors, .item > input, .item > textarea { margin-left: 0; }
 }
+.section h2 + .item, .scale-legend + .item, .stem + .item, .section > p + .item { border-top: 0; padding-top: 4px; }
