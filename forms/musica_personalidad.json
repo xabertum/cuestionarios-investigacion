@@ -1,0 +1,125 @@
+{
+  "id": "musica_personalidad",
+  "title": "Música, recompensa y personalidad",
+  "intro": "Gracias por participar en esta tarea de investigación.\n\nEl cuestionario es anónimo y te llevará unos 10 minutos. No hay respuestas correctas ni incorrectas: responde con sinceridad.",
+  "consent": {
+    "id": "consentimiento",
+    "text": "Consiento en participar en esta tarea de investigación",
+    "declineMessage": "Has indicado que no deseas participar. No se ha guardado ningún dato. Gracias por tu tiempo."
+  },
+  "sections": [
+    {
+      "title": "Cuestionario sociodemográfico",
+      "items": [
+        {
+          "id": "horas_musica",
+          "type": "number",
+          "label": "¿Cuántas horas al día escuchas música o está presente la música en tus tareas cotidianas (ej., casa, trabajo, trayectos, etc.)?",
+          "min": 0, "max": 24, "step": 0.5, "suffix": "horas/día"
+        },
+        { "id": "edad", "type": "number", "label": "Edad", "min": 18, "max": 99, "step": 1, "suffix": "años" },
+        { "id": "sexo", "type": "choice", "label": "Sexo", "options": ["Hombre", "Mujer"] }
+      ]
+    },
+    {
+      "title": "Cuestionario de preferencias musicales",
+      "instructions": "A continuación, encontrarás una lista de géneros musicales. Por favor, indica tu grado de gusto por cada género utilizando la escala de 1 a 7.",
+      "scale": {
+        "min": 1, "max": 7,
+        "labels": {
+          "1": "No me gusta nada", "2": "Me gusta muy poco", "3": "Me gusta algo",
+          "4": "Me gusta moderadamente", "5": "Me gusta bastante", "6": "Me gusta mucho", "7": "Me gusta muchísimo"
+        }
+      },
+      "items": [
+        { "id": "gen_clasica", "label": "Clásica / Orquestal" },
+        { "id": "gen_jazz_blues", "label": "Jazz / Blues" },
+        { "id": "gen_rock_metal", "label": "Rock / Hard Rock / Metal" },
+        { "id": "gen_pop_dance_edm", "label": "Pop / Dance / Electrónica (EDM)" },
+        { "id": "gen_trap_hiphop", "label": "Trap / Hip-hop contemporáneo" },
+        { "id": "gen_reggaeton_urban", "label": "Reggaetón / Latin Urban" },
+        { "id": "gen_folk_etnica", "label": "Folk / Música étnica / Tradicional" },
+        { "id": "gen_ligera_baladas", "label": "Música ligera / Easy Listening / Baladas" },
+        { "id": "gen_experimental", "label": "Música experimental / Avant-garde" }
+      ]
+    },
+    {
+      "title": "Cuestionario de recompensa musical",
+      "instructions": "Indica en qué medida estás de acuerdo con cada afirmación, usando la escala de 1 a 5.",
+      "scale": {
+        "min": 1, "max": 5,
+        "labels": {
+          "1": "Totalmente en desacuerdo", "2": "En desacuerdo", "3": "Ni de acuerdo ni en desacuerdo",
+          "4": "De acuerdo", "5": "Totalmente de acuerdo"
+        }
+      },
+      "items": [
+        { "id": "rec_01", "label": "Algunas canciones me ponen los pelos de punta." },
+        { "id": "rec_02", "label": "Me emociono escuchando ciertas canciones." },
+        { "id": "rec_03", "label": "Puedo llorar cuando escucho algunas melodías que me gustan mucho." },
+        { "id": "rec_04", "label": "Siento escalofríos cuando escucho una melodía que me gusta." },
+        { "id": "rec_05", "label": "No me apetece bailar ni con la música que más me gusta." },
+        { "id": "rec_06", "label": "La música me hace bailar." },
+        { "id": "rec_07", "label": "No puedo evitar tararear las canciones que me gustan mucho cuando las escucho." },
+        { "id": "rec_08", "label": "Cuando escucho una melodía que me gusta mucho, no puedo evitar mover el cuerpo." },
+        { "id": "rec_09", "label": "La música me hace compañía cuando estoy solo." },
+        { "id": "rec_10", "label": "La música me tranquiliza y me relaja." },
+        { "id": "rec_11", "label": "La música me ayuda a desconectar." },
+        { "id": "rec_12", "label": "Con la música me puedo desahogar." },
+        { "id": "rec_13", "label": "En mi tiempo libre apenas escucho música." },
+        { "id": "rec_14", "label": "Me informo sobre la música que me gusta." },
+        { "id": "rec_15", "label": "Busco novedades musicales continuamente." },
+        { "id": "rec_16", "label": "Me gasto bastante dinero en música y cosas relacionadas con la música." },
+        { "id": "rec_17", "label": "Cuando comparto música con alguien siento una complicidad especial con aquella persona." },
+        { "id": "rec_18", "label": "La música me hace conectar con la gente." },
+        { "id": "rec_19", "label": "Me gusta cantar o tocar un instrumento con más gente." },
+        { "id": "rec_20", "label": "En los conciertos me siento en sintonía con los artistas y el público." }
+      ]
+    },
+    {
+      "title": "Cuestionario de personalidad (cinco grandes)",
+      "instructions": "A continuación, encontrarás una serie de afirmaciones sobre tu personalidad. Indica en qué medida estás de acuerdo o en desacuerdo con cada una, usando la escala de 1 a 5.",
+      "stem": "Yo soy alguien…",
+      "scale": {
+        "min": 1, "max": 5,
+        "labels": {
+          "1": "Muy en desacuerdo", "2": "Algo en desacuerdo", "3": "Neutral, sin opinión",
+          "4": "Algo de acuerdo", "5": "Muy de acuerdo"
+        }
+      },
+      "items": [
+        { "id": "bfi_01", "label": "Compasivo/a, con un gran corazón." },
+        { "id": "bfi_02", "label": "Relajado/a, que gestiona bien el estrés." },
+        { "id": "bfi_03", "label": "Respetuoso/a, que trata a los demás con respeto." },
+        { "id": "bfi_04", "label": "Formal, constante." },
+        { "id": "bfi_05", "label": "Que tiende a estar callado/a." },
+        { "id": "bfi_06", "label": "Fascinado/a por el arte, la música o la literatura." },
+        { "id": "bfi_07", "label": "Dominante, que actúa como líder." },
+        { "id": "bfi_08", "label": "Emocionalmente estable, que no se altera con facilidad." },
+        { "id": "bfi_09", "label": "Que mantiene todo limpio y ordenado." },
+        { "id": "bfi_10", "label": "Lleno de energía." },
+        { "id": "bfi_11", "label": "Tenaz, que trabaja hasta terminar la tarea." },
+        { "id": "bfi_12", "label": "Que tiende a sentirse deprimido/a, melancólico." },
+        { "id": "bfi_13", "label": "Con poco interés en las ideas abstractas." },
+        { "id": "bfi_14", "label": "Que piensa bien de la gente." },
+        { "id": "bfi_15", "label": "Original, que aporta ideas nuevas." },
+        { "id": "bfi_16", "label": "Abierto/a, sociable." },
+        { "id": "bfi_17", "label": "Que tiende a ser desorganizado/a." },
+        { "id": "bfi_18", "label": "Con pocos intereses artísticos." },
+        { "id": "bfi_19", "label": "Que se mantiene optimista después de sufrir un contratiempo." },
+        { "id": "bfi_20", "label": "Que siente curiosidad por gran variedad de cosas." },
+        { "id": "bfi_21", "label": "Variable, con notables cambios de humor." },
+        { "id": "bfi_22", "label": "Que siente poca compasión hacia los demás." },
+        { "id": "bfi_23", "label": "A quien le cuesta empezar las tareas." },
+        { "id": "bfi_24", "label": "Menos activo/a que otras personas." },
+        { "id": "bfi_25", "label": "Que puede ser algo descuidado/a." },
+        { "id": "bfi_26", "label": "Con poca creatividad." },
+        { "id": "bfi_27", "label": "Que se preocupa mucho." },
+        { "id": "bfi_28", "label": "A quien le es difícil influir en los demás." },
+        { "id": "bfi_29", "label": "Que a veces es grosero con los demás." },
+        { "id": "bfi_30", "label": "Que desconfía de las intenciones de los demás." }
+      ]
+    }
+  ],
+  "thankYou": "¡Muchas gracias! Tus respuestas se han guardado correctamente. Ya puedes cerrar esta página."
+}
